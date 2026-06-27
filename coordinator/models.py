@@ -3,6 +3,7 @@
 Output shape matches the stretch-thu learner guide:
 ``{"results": {service_name: response, ...}, "partial": bool, "responded": [service_name, ...]}``.
 """
+"""Pydantic shapes for the coordinator."""
 from typing import Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field
@@ -21,17 +22,6 @@ class UpstreamResult(BaseModel):
 
 
 class AnswerResponse(BaseModel):
-    """Coordinator response shape — guide §Task 3 contract.
-
-    - ``results`` maps each invoked upstream's service name to its
-      response payload (the upstream's JSON body on success, ``null``
-      on failure).
-    - ``partial`` is ``True`` when at least one upstream failed but at
-      least one succeeded; ``False`` when every chosen upstream
-      succeeded.
-    - ``responded`` lists the service names that returned success
-      within the per-call timeout.
-    """
     results: Dict[str, Optional[dict]]
     partial: bool
     responded: List[str]
